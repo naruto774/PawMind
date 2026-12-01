@@ -54,6 +54,27 @@ services that require one, `PAWMIND_API_KEY` in your local environment.
   and the [Kine2Go dataset card](https://huggingface.co/datasets/MIMUW-Robotics/kine2go)
   for source-specific terms.
 
+### Data permissions
+
+PawMind is a non-commercial research project. Each third-party motion source
+retains its own license and redistribution conditions.
+
+- **DiSoN is private data.** Its raw recordings and derived motion clips are
+  excluded from public data releases. The complete local v4 library includes
+  DiSoN-derived clips, including the high-five reference.
+- **Kine2Go is licensed per clip.** Clips may be included in a future public
+  data release when their licenses permit non-commercial redistribution and
+  the required attribution, license notices and descriptions of modifications
+  accompany them. The AI4Animation-derived subsets are listed under
+  CC BY-NC 4.0. The upstream Backflip entry currently has no stated license,
+  so permission for redistributing those trajectories remains unresolved.
+  See the [Kine2Go per-clip licensing information](https://huggingface.co/datasets/MIMUW-Robotics/kine2go#subsets-and-licensing).
+- **Current release contents.** The v0.1.0 expert archive contains the 60
+  simulated PPO roll-over and self-righting trajectories described above.
+  Kine2Go clips require a separately prepared release with their applicable
+  notices. The repository's Apache-2.0 source-code license applies to the code,
+  while third-party data follows its respective terms.
+
 The controls and trajectories in this release are for simulation. The
 published roll-over trajectories have not been cleared against real-hardware
 impact limits.
