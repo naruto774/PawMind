@@ -1,0 +1,18 @@
+# Unitree Go2 configuration for quadmotion retargeting.
+# Pinned MJCF: go2-supermimic/go2_supermimic/robot/go2.xml
+# SHA-256: cf4a996477e42962c86ac44521db1e956aa8e9da4f0533abe85ee100d7e28740
+xml_sha256: cf4a996477e42962c86ac44521db1e956aa8e9da4f0533abe85ee100d7e28740
+root_body: base
+# leg: [abad joint, thigh joint, calf joint, foot site]
+legs:
+  FL: [FL_hip_joint, FL_thigh_joint, FL_calf_joint, FL]
+  FR: [FR_hip_joint, FR_thigh_joint, FR_calf_joint, FR]
+  RL: [RL_hip_joint, RL_thigh_joint, RL_calf_joint, RL]
+  RR: [RR_hip_joint, RR_thigh_joint, RR_calf_joint, RR]
+geoms:
+  foot: FL_foot_collision
+  trunk: base_collision
+knee_sign: -1
+stance: [0.9, -1.8]  # unitree_go2.HOME nominal standing pose
+checks:
+  max_joint_speed: 20.0

@@ -1,0 +1,122 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="sim_house_nav_go2">
+  <statistic center="0 0.565685 1.25" extent="8.48528" />
+  <visual>
+    <map znear="0.005" zfar="20" />
+    <headlight diffuse="0.45 0.45 0.45" ambient="0.34 0.34 0.34" specular="0.1 0.1 0.1" />
+    <quality shadowsize="4096" />
+    <global azimuth="120" elevation="-20" offwidth="1920" offheight="1080" />
+  </visual>
+  <asset>
+    <texture type="cube" name="tex_wood_floor" file="textures/wood_floor.png" />
+    <texture type="cube" name="tex_wood_floor_light" file="textures/wood_floor_light.png" />
+    <texture type="cube" name="tex_fabric_blue" file="textures/fabric_blue.png" />
+    <material name="mat_wood" texture="tex_wood_floor" texrepeat="3 3" specular="0.15" shininess="0.25" reflectance="0.02" />
+    <material name="mat_wood_light" texture="tex_wood_floor_light" texrepeat="3 3" specular="0.15" shininess="0.25" reflectance="0.02" />
+    <material name="mat_fabric_blue" texture="tex_fabric_blue" texrepeat="6 6" specular="0.05" shininess="0.1" reflectance="0.0" />
+  </asset>
+  <worldbody>
+    <light name="light_living_room" pos="0 -1.55563 2.45" dir="0 0 -1" diffuse="0.62 0.61 0.58" specular="0.05 0.05 0.05" attenuation="0.55 0.06 0.010" />
+    <light name="light_bedroom" pos="-2.6163 3.25269 2.45" dir="0 0 -1" diffuse="0.62 0.61 0.58" specular="0.05 0.05 0.05" attenuation="0.55 0.06 0.010" />
+    <light name="light_study" pos="3.04056 3.25269 2.45" dir="0 0 -1" diffuse="0.62 0.61 0.58" specular="0.05 0.05 0.05" attenuation="0.55 0.06 0.010" />
+    <light name="sun" pos="10 -18 22" dir="-0.35 0.62 -0.70" directional="true" diffuse="0.55 0.54 0.50" specular="0.10 0.10 0.10" />
+    <camera name="film" pos="0 0.565685 1.25" xyaxes="1 0 0 0 0 1" />
+    <geom name="living_room_floor" type="box" size="5.65685 2.68701 0.05" pos="0 -1.55563 -0.05" material="mat_wood" />
+    <geom name="living_room_ceiling" type="box" size="5.65685 2.68701 0.05" pos="0 -1.55563 2.65" rgba="0.95 0.94 0.91 1" group="1" />
+    <geom name="living_room_ws0" type="box" size="5.65685 0.06 1.3" pos="0 -4.18264 1.3" rgba="0.92 0.88 0.79 1" />
+    <geom name="living_room_ww0" type="box" size="0.06 2.68701 1.3" pos="-5.59685 -1.55563 1.3" rgba="0.92 0.88 0.79 1" />
+    <geom name="living_room_we0" type="box" size="0.06 0.931003 1.3" pos="5.59685 -3.31164 1.3" rgba="0.92 0.88 0.79 1" />
+    <geom name="living_room_we1" type="box" size="0.06 0.931003 1.3" pos="5.59685 0.200368 1.3" rgba="0.92 0.88 0.79 1" />
+    <geom name="living_room_we2" type="box" size="0.06 0.825 0.475" pos="5.59685 -1.55563 0.475" rgba="0.92 0.88 0.79 1" />
+    <geom name="living_room_we3" type="box" size="0.06 0.825 0.2" pos="5.59685 -1.55563 2.4" rgba="0.92 0.88 0.79 1" />
+    <geom name="living_room_wfe0_l" type="box" size="0.075 0.02 0.625" pos="5.59685 -2.38063 1.575" rgba="0.25 0.26 0.24 1" />
+    <geom name="living_room_wfe0_r" type="box" size="0.075 0.02 0.625" pos="5.59685 -0.730635 1.575" rgba="0.25 0.26 0.24 1" />
+    <geom name="living_room_wfe0_top" type="box" size="0.075 0.845 0.02" pos="5.59685 -1.55563 2.2" rgba="0.25 0.26 0.24 1" />
+    <geom name="living_room_wfe0_bot" type="box" size="0.075 0.845 0.02" pos="5.59685 -1.55563 0.95" rgba="0.25 0.26 0.24 1" />
+    <geom name="furn_sofa_base" type="box" size="0.225 1.025 0.175" pos="-5.07685 -1.72534 0.175" material="mat_fabric_blue" />
+    <geom name="furn_sofa_back" type="box" size="0.09 1.025 0.275" pos="-5.39185 -1.72534 0.625" material="mat_fabric_blue" />
+    <geom name="furn_sofa_armL" type="box" size="0.315 0.1 0.15" pos="-5.16685 -0.600341 0.5" material="mat_fabric_blue" />
+    <geom name="furn_sofa_armR" type="box" size="0.315 0.1 0.15" pos="-5.16685 -2.85034 0.5" material="mat_fabric_blue" />
+    <geom name="furn_coffee_table_top" type="box" size="0.31 0.31 0.03" pos="-3.95685 -1.72534 0.39" rgba="0.46 0.33 0.22 1" />
+    <geom name="furn_coffee_table_apron_n" type="box" size="0.23 0.02 0.05" pos="-3.95685 -1.47534 0.3" rgba="0.34 0.24 0.16 1" />
+    <geom name="furn_coffee_table_apron_s" type="box" size="0.23 0.02 0.05" pos="-3.95685 -1.97534 0.3" rgba="0.34 0.24 0.16 1" />
+    <geom name="furn_coffee_table_apron_e" type="box" size="0.02 0.23 0.05" pos="-3.70685 -1.72534 0.3" rgba="0.34 0.24 0.16 1" />
+    <geom name="furn_coffee_table_apron_w" type="box" size="0.02 0.23 0.05" pos="-4.20685 -1.72534 0.3" rgba="0.34 0.24 0.16 1" />
+    <geom name="furn_coffee_table_lega" type="box" size="0.04 0.04 0.18" pos="-3.74685 -1.51534 0.18" rgba="0.34 0.24 0.16 1" />
+    <geom name="furn_coffee_table_legb" type="box" size="0.04 0.04 0.18" pos="-3.74685 -1.93534 0.18" rgba="0.34 0.24 0.16 1" />
+    <geom name="furn_coffee_table_legc" type="box" size="0.04 0.04 0.18" pos="-4.16685 -1.51534 0.18" rgba="0.34 0.24 0.16 1" />
+    <geom name="furn_coffee_table_legd" type="box" size="0.04 0.04 0.18" pos="-4.16685 -1.93534 0.18" rgba="0.34 0.24 0.16 1" />
+    <geom name="furn_sideboard" type="box" size="0.725 0.215 0.34" pos="3.18198 -3.84264 0.34" rgba="0.47 0.34 0.24 1" />
+    <geom name="furn_kennel_left" type="box" size="0.03 0.62 0.375" pos="4.33685 -3.43264 0.375" rgba="0.62 0.43 0.29 1" />
+    <geom name="furn_kennel_right" type="box" size="0.03 0.62 0.375" pos="5.43685 -3.43264 0.375" rgba="0.62 0.43 0.29 1" />
+    <geom name="furn_kennel_back" type="box" size="0.52 0.03 0.375" pos="4.88685 -4.02264 0.375" rgba="0.62 0.43 0.29 1" />
+    <geom name="furn_kennel_roof" type="box" size="0.58 0.62 0.025" pos="4.88685 -3.43264 0.775" rgba="0.62 0.43 0.29 1" />
+    <geom name="furn_kennel_pad" type="box" size="0.46 0.5 0.01" pos="4.88685 -3.47264 0.01" material="mat_fabric_blue" />
+    <geom name="furn_food_bowl_base" type="box" size="0.155 0.155 0.011" pos="4.00685 -3.03264 0.011" rgba="0.25 0.46 0.43 1" />
+    <geom name="furn_food_bowl_rim_north" type="box" size="0.155 0.0165 0.03" pos="4.00685 -2.89414 0.052" rgba="0.25 0.46 0.43 1" />
+    <geom name="furn_food_bowl_rim_south" type="box" size="0.155 0.0165 0.03" pos="4.00685 -3.17114 0.052" rgba="0.25 0.46 0.43 1" />
+    <geom name="furn_food_bowl_rim_east" type="box" size="0.0165 0.122 0.03" pos="4.14535 -3.03264 0.052" rgba="0.25 0.46 0.43 1" />
+    <geom name="furn_food_bowl_rim_west" type="box" size="0.0165 0.122 0.03" pos="3.86835 -3.03264 0.052" rgba="0.25 0.46 0.43 1" />
+    <geom name="bedroom_floor" type="box" size="3.04056 2.12132 0.05" pos="-2.6163 3.25269 -0.05" material="mat_wood_light" />
+    <geom name="bedroom_ceiling" type="box" size="3.04056 2.12132 0.05" pos="-2.6163 3.25269 2.65" rgba="0.95 0.94 0.91 1" group="1" />
+    <geom name="bedroom_wn0" type="box" size="1.20349 0.06 1.3" pos="-4.45336 5.31401 1.3" rgba="0.75 0.82 0.79 1" />
+    <geom name="bedroom_wn1" type="box" size="1.06207 0.06 1.3" pos="-0.637805 5.31401 1.3" rgba="0.75 0.82 0.79 1" />
+    <geom name="bedroom_wn2" type="box" size="0.775 0.06 0.475" pos="-2.47487 5.31401 0.475" rgba="0.75 0.82 0.79 1" />
+    <geom name="bedroom_wn3" type="box" size="0.775 0.06 0.2" pos="-2.47487 5.31401 2.4" rgba="0.75 0.82 0.79 1" />
+    <geom name="bedroom_wfn0_l" type="box" size="0.02 0.075 0.625" pos="-3.24987 5.31401 1.575" rgba="0.25 0.26 0.24 1" />
+    <geom name="bedroom_wfn0_r" type="box" size="0.02 0.075 0.625" pos="-1.69987 5.31401 1.575" rgba="0.25 0.26 0.24 1" />
+    <geom name="bedroom_wfn0_top" type="box" size="0.795 0.075 0.02" pos="-2.47487 5.31401 2.2" rgba="0.25 0.26 0.24 1" />
+    <geom name="bedroom_wfn0_bot" type="box" size="0.795 0.075 0.02" pos="-2.47487 5.31401 0.95" rgba="0.25 0.26 0.24 1" />
+    <geom name="bedroom_ww0" type="box" size="0.06 2.12132 1.3" pos="-5.59685 3.25269 1.3" rgba="0.75 0.82 0.79 1" />
+    <geom name="furn_bed_frame" type="box" size="0.8 1.05 0.16" pos="-4.25685 4.06401 0.16" rgba="0.47 0.34 0.24 1" />
+    <geom name="furn_bed_headboard" type="box" size="0.84 0.03 0.5" pos="-4.25685 5.14401 0.5" rgba="0.47 0.34 0.24 1" />
+    <geom name="furn_mattress" type="box" size="0.79 1.03 0.1" pos="-4.25685 4.06401 0.42" rgba="0.95 0.94 0.91 1" />
+    <geom name="furn_duvet" type="box" size="0.795 0.77 0.03" pos="-4.25685 3.81401 0.55" material="mat_fabric_blue" />
+    <geom name="furn_pillow_left" type="box" size="0.31 0.205 0.045" pos="-4.63685 4.80401 0.565" rgba="0.95 0.94 0.91 1" />
+    <geom name="furn_pillow_right" type="box" size="0.31 0.205 0.045" pos="-3.87685 4.80401 0.565" rgba="0.95 0.94 0.91 1" />
+    <geom name="furn_nightstand" type="box" size="0.23 0.215 0.245" pos="-3.07685 4.81401 0.245" rgba="0.47 0.34 0.24 1" />
+    <geom name="furn_bed_lamp_base" type="cylinder" size="0.09 0.025" pos="-3.07685 4.81401 0.515" rgba="0.28 0.28 0.3 1" />
+    <geom name="furn_bed_lamp_pole" type="cylinder" size="0.015 0.13" pos="-3.07685 4.81401 0.65" rgba="0.42 0.43 0.46 1" />
+    <geom name="furn_bed_lamp_shade" type="cylinder" size="0.15 0.12" pos="-3.07685 4.81401 0.85" rgba="0.96 0.9 0.62 1" />
+    <geom name="furn_wardrobe" type="box" size="0.31 0.62 0.97" pos="-0.0357359 4.42401 0.97" rgba="0.47 0.34 0.24 1" />
+    <geom name="study_floor" type="box" size="2.6163 2.12132 0.05" pos="3.04056 3.25269 -0.05" material="mat_wood_light" />
+    <geom name="study_ceiling" type="box" size="2.6163 2.12132 0.05" pos="3.04056 3.25269 2.65" rgba="0.95 0.94 0.91 1" group="1" />
+    <geom name="study_wn0" type="box" size="1.07457 0.06 1.3" pos="1.49883 5.31401 1.3" rgba="0.78 0.83 0.9 1" />
+    <geom name="study_wn1" type="box" size="0.791726 0.06 1.3" pos="4.86513 5.31401 1.3" rgba="0.78 0.83 0.9 1" />
+    <geom name="study_wn2" type="box" size="0.75 0.06 0.475" pos="3.3234 5.31401 0.475" rgba="0.78 0.83 0.9 1" />
+    <geom name="study_wn3" type="box" size="0.75 0.06 0.2" pos="3.3234 5.31401 2.4" rgba="0.78 0.83 0.9 1" />
+    <geom name="study_wfn0_l" type="box" size="0.02 0.075 0.625" pos="2.5734 5.31401 1.575" rgba="0.25 0.26 0.24 1" />
+    <geom name="study_wfn0_r" type="box" size="0.02 0.075 0.625" pos="4.0734 5.31401 1.575" rgba="0.25 0.26 0.24 1" />
+    <geom name="study_wfn0_top" type="box" size="0.77 0.075 0.02" pos="3.3234 5.31401 2.2" rgba="0.25 0.26 0.24 1" />
+    <geom name="study_wfn0_bot" type="box" size="0.77 0.075 0.02" pos="3.3234 5.31401 0.95" rgba="0.25 0.26 0.24 1" />
+    <geom name="study_we0" type="box" size="0.06 2.12132 1.3" pos="5.59685 3.25269 1.3" rgba="0.78 0.83 0.9 1" />
+    <geom name="furn_desk_top" type="box" size="0.775 0.31 0.03" pos="4.03685 4.87401 0.75" rgba="0.46 0.33 0.22 1" />
+    <geom name="furn_desk_apron_n" type="box" size="0.695 0.02 0.05" pos="4.03685 5.12401 0.66" rgba="0.34 0.24 0.16 1" />
+    <geom name="furn_desk_apron_s" type="box" size="0.695 0.02 0.05" pos="4.03685 4.62401 0.66" rgba="0.34 0.24 0.16 1" />
+    <geom name="furn_desk_apron_e" type="box" size="0.02 0.23 0.05" pos="4.75185 4.87401 0.66" rgba="0.34 0.24 0.16 1" />
+    <geom name="furn_desk_apron_w" type="box" size="0.02 0.23 0.05" pos="3.32185 4.87401 0.66" rgba="0.34 0.24 0.16 1" />
+    <geom name="furn_desk_lega" type="box" size="0.04 0.04 0.36" pos="4.71185 5.08401 0.36" rgba="0.34 0.24 0.16 1" />
+    <geom name="furn_desk_legb" type="box" size="0.04 0.04 0.36" pos="4.71185 4.66401 0.36" rgba="0.34 0.24 0.16 1" />
+    <geom name="furn_desk_legc" type="box" size="0.04 0.04 0.36" pos="3.36185 5.08401 0.36" rgba="0.34 0.24 0.16 1" />
+    <geom name="furn_desk_legd" type="box" size="0.04 0.04 0.36" pos="3.36185 4.66401 0.36" rgba="0.34 0.24 0.16 1" />
+    <geom name="furn_desk_chair_seat" type="box" size="0.23 0.23 0.03" pos="4.03685 4.00401 0.45" quat="0.707107 0 0 0.707107" rgba="0.46 0.33 0.22 1" />
+    <geom name="furn_desk_chair_back" type="box" size="0.03 0.2185 0.26" pos="4.03685 3.81401 0.71" quat="0.707107 0 0 0.707107" rgba="0.46 0.33 0.22 1" />
+    <geom name="furn_desk_chair_slata" type="box" size="0.035 0.025 0.2548" pos="4.16565 3.81401 0.71" quat="0.707107 0 0 0.707107" rgba="0.34 0.24 0.16 1" />
+    <geom name="furn_desk_chair_slatb" type="box" size="0.035 0.025 0.2548" pos="3.90805 3.81401 0.71" quat="0.707107 0 0 0.707107" rgba="0.34 0.24 0.16 1" />
+    <geom name="furn_desk_chair_legfl" type="box" size="0.025 0.025 0.21" pos="3.86185 4.17901 0.21" quat="0.707107 0 0 0.707107" rgba="0.34 0.24 0.16 1" />
+    <geom name="furn_desk_chair_legfr" type="box" size="0.025 0.025 0.21" pos="4.21185 4.17901 0.21" quat="0.707107 0 0 0.707107" rgba="0.34 0.24 0.16 1" />
+    <geom name="furn_desk_chair_legrl" type="box" size="0.025 0.025 0.21" pos="3.86185 3.82901 0.21" quat="0.707107 0 0 0.707107" rgba="0.34 0.24 0.16 1" />
+    <geom name="furn_desk_chair_legrr" type="box" size="0.025 0.025 0.21" pos="4.21185 3.82901 0.21" quat="0.707107 0 0 0.707107" rgba="0.34 0.24 0.16 1" />
+    <geom name="furn_desk_chair_railf" type="box" size="0.02 0.175 0.02" pos="4.03685 4.17901 0.153" quat="0.707107 0 0 0.707107" rgba="0.34 0.24 0.16 1" />
+    <geom name="furn_desk_chair_railr" type="box" size="0.02 0.175 0.02" pos="4.03685 3.82901 0.153" quat="0.707107 0 0 0.707107" rgba="0.34 0.24 0.16 1" />
+    <geom name="furn_bookcase" type="box" size="0.225 0.585 0.73" pos="5.23685 2.53144 0.73" rgba="0.47 0.34 0.24 1" />
+    <geom name="glass0" type="box" size="0.008 0.825 0.625" pos="5.59685 -1.55563 1.575" rgba="0.72 0.85 0.9 0.16" />
+    <geom name="glass1" type="box" size="0.775 0.008 0.625" pos="-2.47487 5.31401 1.575" rgba="0.72 0.85 0.9 0.16" />
+    <geom name="glass2" type="box" size="0.75 0.008 0.625" pos="3.3234 5.31401 1.575" rgba="0.72 0.85 0.9 0.16" />
+    <geom name="front_door_casing_l" type="box" size="0.045 0.11 1.05" pos="-0.191447 -4.18264 1.05" rgba="0.47 0.34 0.24 1" />
+    <geom name="front_door_casing_r" type="box" size="0.045 0.11 1.05" pos="0.898553 -4.18264 1.05" rgba="0.47 0.34 0.24 1" />
+    <geom name="front_door_casing_t" type="box" size="0.59 0.11 0.045" pos="0.353553 -4.18264 2.145" rgba="0.47 0.34 0.24 1" />
+    <geom name="front_door" type="box" size="0.5 0.08 1.05" pos="0.353553 -4.18264 1.05" rgba="0.47 0.34 0.24 1" />
+    <geom name="front_door_handle" type="box" size="0.0225 0.0225 0.55" pos="0.743553 -4.08014 1.05" rgba="0.32 0.33 0.35 1" />
+  </worldbody>
+</mujoco>

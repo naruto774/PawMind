@@ -1,0 +1,10 @@
+--motions
+data/go2_quadmotion_v4
+--set
+num_envs=2048
+batch_size=2048
+lr=0.0001
+bf16=false
+tf32_prior=true
+source_weights={"dison_*":10,"kine2go_backflip_c2_projected":12,"go2_rollover_ppo_highpd":3.5}
+category_weights={"roll_over":1.5,"self_righting_supine":1.5,"backflip":1.5}

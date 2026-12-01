@@ -1,0 +1,7 @@
+--motions
+data/go2_quadmotion_v4
+--set
+num_envs=4096
+minibatch_size=2048
+critic_width=1024
+critic_layers=4

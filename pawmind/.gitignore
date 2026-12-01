@@ -1,0 +1,6 @@
+# Keep local API keys and relay URLs private
+config.local.json
+.env
+__pycache__/
+*.py[cod]
+verification_v4/

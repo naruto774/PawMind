@@ -1,0 +1,4 @@
+--set
+startup_frame_ends={"go2_rollover_stand_":45,"kine2go_backflip_":30}
+startup_reset_probability=0.30
+startup_ce_weight=3.0
